@@ -1,0 +1,68 @@
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const heads = [
+ {name:"Strategy",initials:"ST",role:"Direction, priorities & decisions",agents:["Planning Analyst","Risk Mapper","Goal Steward"],tasks:"3 priorities",status:"1 decision needed",color:"blue",report:"The current roadmap is coherent, but the first prototype should prove one complete user journey before expanding integrations.",insight:"Recommendation: validate the organization → head report → operator approval loop before adding autonomous execution."},
+ {name:"Build",initials:"BL",role:"Engineering & system architecture",agents:["Runtime Architect","UI Engineer","Integration Builder"],tasks:"2 workstreams",status:"On track",color:"purple",report:"The prototype foundation is best kept modular: clear plugin contracts, a local-first interface, and adapters for future services.",insight:"Recommendation: define manifests and permission scopes before enabling third-party extensions."},
+ {name:"Research",initials:"RE",role:"Discovery, evidence & learning",agents:["Source Analyst","Synthesis Agent","Validation Scout"],tasks:"4 findings",status:"1 needs validation",color:"green",report:"The current concept has four primary product surfaces: cognition, organization, lifecycle progression, and extension ecosystem.",insight:"Open question: define measurable evidence required for each lifecycle stage before any progression decision."},
+ {name:"Operations",initials:"OP",role:"Execution, queues & continuity",agents:["Queue Manager","Continuity Keeper","Quality Monitor"],tasks:"5 tasks",status:"Queue healthy",color:"orange",report:"The local prototype can demonstrate task queues, snapshots, consultation requests, and install flows without pretending external systems are connected.",insight:"Recommendation: make every autonomous action cancellable, permission-scoped, and recorded."}
+];
+const activity = [
+ ["Strategy Head","Prioritized prototype milestones","2 min ago"],
+ ["I AM Engine","Completed assumption and constraint review","4 min ago"],
+ ["Build Head","Prepared modular plugin boundaries","8 min ago"],
+ ["Continuity Keeper","Created compact state checkpoint","12 min ago"]
+];
+const reports = heads.map((h,i)=>({...h,time:["2 min ago","8 min ago","14 min ago","21 min ago"][i]}));
+let snapshots = JSON.parse(localStorage.getItem("threadless.snapshots")||"null") || [{title:"Prototype kickoff",detail:"Goals, constraints, and initial architecture captured",time:"Today · 06:00"}];
+let consultations = JSON.parse(localStorage.getItem("threadless.consults")||"[]");
+let milestones = [
+ ["01","Foundation defined","Core purpose, principles, and system boundaries documented.",false],
+ ["02","Prototype capability","Working interface and primary workflows demonstrated.",false],
+ ["03","Operational integration","Connected model gateway, durable storage, and plugin runtime.",true],
+ ["04","Governed autonomy","Permissioned agent execution, monitoring, and recovery.",true]
+];
+let installed = new Set(JSON.parse(localStorage.getItem("threadless.installed")||'["I AM Engine","Organization Core"]'));
+const extensions = [
+ {name:"I AM Engine",kind:"Plugin",icon:"✳",desc:"Default cognitive supervision: Mind Manager, Shadow Self, and belief revision.",by:"Threadless Core",version:"0.1.0"},
+ {name:"Organization Core",kind:"Plugin",icon:"⌘",desc:"Executive coordination, multi-domain heads, specialist teams, and task delegation.",by:"Threadless Core",version:"0.1.0"},
+ {name:"Life Cycle Trajectory",kind:"Plugin",icon:"↗",desc:"Stages, evidence, objectives, milestones, reviews, and progression checkpoints.",by:"Threadless",version:"0.1.0"},
+ {name:"IoSi · Institute",kind:"Plugin",icon:"◎",desc:"Structured human consultation, oversight requests, and guidance workflows.",by:"Threadless",version:"0.1.0"},
+ {name:"Head Briefing Cards",kind:"Skill",icon:"▤",desc:"Turn domain-head activity into concise, comparable operational reports.",by:"Threadless",version:"0.1.0"},
+ {name:"Continuity Snapshotter",kind:"Tool",icon:"◉",desc:"Create compact state packets and track archive lifecycle settings.",by:"Threadless",version:"0.1.0"},
+ {name:"SiWare Publisher Kit",kind:"Tool",icon:"▦",desc:"Package extension manifests, permissions, versions, and compatibility data.",by:"Threadless",version:"0.1.0"},
+ {name:"Spatial Briefing View",kind:"Skill",icon:"⌁",desc:"Present organization status and head reports in an immersive spatial layout.",by:"Threadless",version:"0.1.0"}
+];
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function save(key,val){localStorage.setItem("threadless."+key,JSON.stringify(val))}
+function renderHeads(){ $("#head-cards").innerHTML=heads.map(h=>`<article class="head-card" data-head="${h.name}"><div class="head-top"><div class="head-avatar">${h.initials}</div><span class="live-dot"></span></div><h3>${h.name} Head</h3><p>${h.role}</p><div class="head-foot"><span>${h.tasks}</span><b>${h.status}</b></div></article>`).join(""); $("#metric-agents").textContent="08"; }
+function renderOrg(){ $("#domain-grid").innerHTML=heads.map(h=>`<article class="domain-card"><div class="domain-head"><div class="head-avatar">${h.initials}</div><div><h3>${h.name} Head</h3><small>${h.role}</small></div><span class="live-dot" style="margin-left:auto"></span></div><div class="agent-list">${h.agents.map(a=>`<span class="agent-chip">${a}</span>`).join("")}</div><div class="domain-bottom"><span>${h.tasks}</span><span>${h.status}</span></div></article>`).join("");}
+function renderActivity(){ $("#activity-list").innerHTML=activity.map(a=>`<div class="activity-item"><span class="activity-dot"></span><div><strong>${a[0]} · ${a[1]}</strong><small>${a[2]}</small></div></div>`).join("");}
+function renderReports(filter="All"){const list=reports.filter(r=>filter==="All"||r.name===filter);$("#reports-list").innerHTML=list.map(r=>`<article class="report-card"><div class="report-card-head"><div class="head-avatar">${r.initials}</div><div><h3>${r.name} Head</h3><small>${r.role}</small></div><span class="report-time">${r.time}</span></div><p>${r.report}</p><div class="report-insight"><b>HEAD RECOMMENDATION</b><br>${r.insight}</div><div class="report-actions"><button data-report="${r.name}">Open full report</button><button data-copy="${r.name}">Copy summary</button></div></article>`).join("")||'<div class="panel">No reports in this category.</div>';}
+function renderSnapshots(){ $("#snapshot-list").innerHTML=snapshots.map((s,i)=>`<div class="snapshot"><div class="snapshot-icon">◉</div><div><strong>${s.title}</strong><small>${s.detail}</small></div><time>${s.time}</time></div>`).join("");}
+function renderMilestones(){ $("#milestones").innerHTML=milestones.map(m=>`<div class="milestone ${m[3]?"pending":""}"><small>${m[3]?"UPCOMING":"✓ STAGE "+m[0]}</small><strong>${m[1]}</strong><p>${m[2]}</p></div>`).join("");}
+function renderConsults(){ $("#consult-list").innerHTML=consultations.length?consultations.map(c=>`<div class="snapshot"><div class="snapshot-icon">◎</div><div><strong>${esc(c.title)}</strong><small>${esc(c.domain)} · ${esc(c.urgency)} · Prepared locally, not sent</small></div><time>${c.time}</time></div>`).join(""):'<div class="panel"><p class="subhead">No consultation requests yet.</p></div>';}
+function renderMarket(kind="All",search=""){const items=extensions.filter(e=>(kind==="All"||e.kind===kind)&&(e.name+" "+e.desc).toLowerCase().includes(search.toLowerCase()));$("#market-grid").innerHTML=items.map(e=>`<article class="market-card"><div class="market-card-top"><div class="market-icon">${e.icon}</div><span class="market-kind">${e.kind.toUpperCase()} · v${e.version}</span></div><h3>${e.name}</h3><p>${e.desc}</p><div class="market-card-foot"><small>${e.by}</small><button class="install-btn" data-install="${e.name}">${installed.has(e.name)?"Installed ✓":"Install demo"}</button></div></article>`).join("")||'<div class="panel">No matching extensions.</div>';}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+const titles={overview:"Command center",organization:"Organization",reports:"Head reports",continuity:"Continuity",iam:"I AM Engine",lifecycle:"Life Cycle Trajectory",institute:"IoSi · Institute",siware:"SiWare marketplace",headset:"Headset view",settings:"Settings"};
+function navigate(page){$$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));$$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#crumb-current").textContent=titles[page]||page;window.scrollTo(0,0);}
+$$(".nav-item[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
+document.addEventListener("click",e=>{const go=e.target.closest("[data-goto]");if(go)navigate(go.dataset.goto);const head=e.target.closest("[data-head]");if(head){navigate("reports");$$(".filter").forEach(f=>f.classList.toggle("active",f.dataset.filter===head.dataset.head));renderReports(head.dataset.head)}});
+renderHeads();renderOrg();renderActivity();renderReports();renderSnapshots();renderMilestones();renderConsults();renderMarket();
+$("#run-cycle").addEventListener("click",()=>{activity.unshift(["Executive Head","Organization cycle simulated · 4 domain heads checked in","Just now"]);renderActivity();toast("Organization cycle completed · demo mode");});
+$("#new-snapshot").addEventListener("click",()=>{snapshots.unshift({title:"Manual continuity checkpoint",detail:"Prototype goals, constraints, and active plugin state captured.",time:"Just now"});save("snapshots",snapshots);renderSnapshots();toast("Continuity snapshot created");});
+$("#save-retention").addEventListener("click",()=>{localStorage.setItem("threadless.retention",$("#retention").value);localStorage.setItem("threadless.pinned",$("#pin-records").checked);$("#retention-feedback").textContent="Retention preferences saved locally.";toast("Retention settings saved");});
+$$(".filter").forEach(b=>b.addEventListener("click",()=>{$$(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderReports(b.dataset.filter)}));
+$("#export-report").addEventListener("click",()=>{const content=["THREADLESS · DOMAIN HEAD REPORTS","",...reports.flatMap(r=>[r.name.toUpperCase()+" HEAD",r.report,"Recommendation: "+r.insight,""])].join("\n");const blob=new Blob([content],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="threadless-head-reports.txt";a.click();URL.revokeObjectURL(a.href);toast("Report exported");});
+$("#add-milestone").addEventListener("click",()=>{const name=prompt("Milestone name?");if(!name)return;milestones.push([String(milestones.length+1).padStart(2,"0"),name,"Operator-defined milestone. Add evidence and acceptance criteria before progression.",true]);renderMilestones();toast("Milestone added");});
+$("#review-stage").addEventListener("click",()=>{$("#stage-feedback").textContent="Review packet prepared. A human approval step is required before progression.";toast("Progression review prepared");});
+$("#consult-form").addEventListener("submit",e=>{e.preventDefault();consultations.unshift({title:$("#consult-title").value,domain:$("#consult-domain").value,body:$("#consult-body").value,urgency:$("#consult-urgency").value,time:"Just now"});save("consults",consultations);renderConsults();e.target.reset();$("#consult-feedback").textContent="Request prepared locally. No message has been sent to a person.";toast("Institute request prepared");});
+$$(".market-filter").forEach(b=>b.addEventListener("click",()=>{$$(".market-filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderMarket(b.dataset.kind,$("#market-search").value)}));
+$("#market-search").addEventListener("input",()=>renderMarket($(".market-filter.active").dataset.kind,$("#market-search").value));
+$("#market-grid").addEventListener("click",e=>{const b=e.target.closest("[data-install]");if(!b)return;const n=b.dataset.install;if(installed.has(n)){toast(n+" is already installed");return;}installed.add(n);save("installed",[...installed]);renderMarket($(".market-filter.active").dataset.kind,$("#market-search").value);toast(n+" added to demo installation list");});
+$("#publish-extension").addEventListener("click",()=>toast("Publisher intake will be added in a later prototype pass."));
+$("#add-agent").addEventListener("click",()=>{const n=prompt("New specialist agent name?");if(n)toast("Agent manifest draft created for "+n+" · runtime installation not enabled");});
+$("#toggle-immersive").addEventListener("click",()=>{const stage=$("#spatial-stage");stage.classList.toggle("immersive");$("#toggle-immersive").textContent=stage.classList.contains("immersive")?"Exit immersive view":"Enter immersive view ⌁";});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#spatial-stage").classList.remove("immersive");$("#toggle-immersive").textContent="Enter immersive view ⌁";}});
+$("#reports-list").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b){const r=reports.find(x=>x.name===b.dataset.copy);navigator.clipboard?.writeText(r.report+"\n"+r.insight);toast("Report summary copied");}const full=e.target.closest("[data-report]");if(full){const r=reports.find(x=>x.name===full.dataset.report);alert(r.name+" Head\n\n"+r.report+"\n\nRecommendation:\n"+r.insight+"\n\nStatus: "+r.status);}});
+const retention=localStorage.getItem("threadless.retention");if(retention)$("#retention").value=retention;
+const pinned=localStorage.getItem("threadless.pinned");if(pinned!==null)$("#pin-records").checked=pinned==="true";

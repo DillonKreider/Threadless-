@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151d">
+  <title>Threadless OS — Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">T<span>·</span></div><div><strong>THREADLESS</strong><small>OPERATING SYSTEM</small></div></div>
+      <div class="workspace-switch"><span class="live-dot"></span><span>Personal workspace</span><span class="chevron">⌄</span></div>
+      <nav>
+        <p class="nav-label">WORKSPACE</p>
+        <button class="nav-item active" data-page="overview"><span>◫</span> Command center</button>
+        <button class="nav-item" data-page="organization"><span>⌘</span> Organization <em>8</em></button>
+        <button class="nav-item" data-page="reports"><span>▤</span> Head reports</button>
+        <button class="nav-item" data-page="continuity"><span>◉</span> Continuity</button>
+        <p class="nav-label">SYSTEM</p>
+        <button class="nav-item" data-page="iam"><span>✳</span> I AM Engine <b class="tiny-live">DEFAULT</b></button>
+        <button class="nav-item" data-page="lifecycle"><span>↗</span> Life Cycle Trajectory</button>
+        <button class="nav-item" data-page="institute"><span>◎</span> IoSi · Institute</button>
+        <button class="nav-item" data-page="siware"><span>▦</span> SiWare marketplace</button>
+        <p class="nav-label">DISPLAY</p>
+        <button class="nav-item" data-page="headset"><span>⌁</span> Headset view <span class="new-pill">NEW</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="runtime-card"><div class="runtime-top"><span class="live-dot"></span> Runtime status</div><strong>All systems nominal</strong><small>Prototype environment · local data</small></div>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+        <div class="profile"><div class="avatar">DK</div><div><strong>Operator</strong><small>Root workspace</small></div><span class="chevron">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb"><span>THREADLESS</span><i>/</i><strong id="crumb-current">Command center</strong></div>
+        <div class="top-actions"><div class="system-chip"><span class="live-dot"></span> I AM active</div><button class="icon-btn" title="Notifications">♧<i></i></button><button class="operator-btn">DK</button></div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="page-heading"><div><div class="eyebrow">MONDAY, DECEMBER 21 · SYSTEM OVERVIEW</div><h1>Command center<span class="accent">.</span></h1><p class="subhead">Your organization, cognition, and continuity in one place.</p></div><button class="primary-btn" id="run-cycle">▶ Run organization cycle</button></div>
+        <div class="hero-grid">
+          <article class="hero-card"><div class="hero-orbit"><div class="orbit o1"></div><div class="orbit o2"></div><div class="core">T<span>·</span></div><div class="orbit-node n1">I AM</div><div class="orbit-node n2">ORG</div><div class="orbit-node n3">MEM</div></div><div class="hero-copy"><div class="eyebrow">COGNITIVE RUNTIME</div><h2>Threadless is<br>in motion.</h2><p>I AM Engine is supervising the active organization. Domain heads are ready to receive work.</p><div class="hero-meta"><span class="live-dot"></span> Runtime ready <span class="meta-sep">·</span> Cycle idle</div></div></article>
+          <div class="metric-stack">
+            <div class="metric-card"><span>ACTIVE AGENTS</span><strong id="metric-agents">08</strong><small>Across 4 domains</small><span class="metric-icon">⌘</span></div>
+            <div class="metric-card"><span>OPEN OBJECTIVES</span><strong>12</strong><small>3 approaching milestones</small><span class="metric-icon">◎</span></div>
+            <div class="metric-card"><span>CONTINUITY HEALTH</span><strong>98<span class="unit">%</span></strong><small>Last checkpoint · 4 min ago</small><span class="metric-icon">◉</span></div>
+          </div>
+        </div>
+        <div class="section-row"><div><div class="eyebrow">YOUR AGENT ORGANIZATION</div><h2>Domain heads</h2></div><button class="text-btn" data-goto="organization">View organization ↗</button></div>
+        <div class="head-grid" id="head-cards"></div>
+        <div class="bottom-grid">
+          <article class="panel"><div class="panel-head"><div><div class="eyebrow">LIVE OPERATIONS</div><h3>Activity stream</h3></div><span class="soft-tag">LOCAL DEMO</span></div><div id="activity-list" class="activity-list"></div></article>
+          <article class="panel"><div class="panel-head"><div><div class="eyebrow">COGNITIVE GOVERNANCE</div><h3>I AM Engine</h3></div><span class="status-tag">● ACTIVE</span></div><div class="cognition-row"><div class="cog-icon">✳</div><div><strong>Dual-mind supervision</strong><small>Outer execution · Inner oversight</small></div><span class="check">✓</span></div><div class="cognition-row"><div class="cog-icon">⌖</div><div><strong>Belief revision filter</strong><small>Evidence and confidence review</small></div><span class="check">✓</span></div><div class="cognition-row"><div class="cog-icon">⛨</div><div><strong>Shadow Self monitor</strong><small>Contradiction and drift watch</small></div><span class="check">✓</span></div><button class="secondary-btn full" data-goto="iam">Open cognitive console</button></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-organization">
+        <div class="page-heading"><div><div class="eyebrow">AGENT SWARM · DEFAULT ORGANIZATION</div><h1>Organization<span class="accent">.</span></h1><p class="subhead">A multi-domain structure with accountable heads and specialist teams.</p></div><button class="primary-btn" id="add-agent">＋ Add agent</button></div>
+        <div class="org-banner"><div><div class="eyebrow">EXECUTIVE LAYER</div><h2>Executive Head</h2><p>Coordinates priorities, delegates across domains, and reports to the operator.</p></div><div class="exec-avatar">EX</div><div class="org-connector"></div></div>
+        <div class="domain-grid" id="domain-grid"></div>
+        <div class="panel org-note"><strong>Organization rules</strong><p>Domain heads inherit approved goals and constraints. Specialists receive scoped tasks. I AM Engine supervises cognition and governance; it does not silently grant agents new permissions.</p></div>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="page-heading"><div><div class="eyebrow">INTELLIGENCE BRIEFINGS</div><h1>Head reports<span class="accent">.</span></h1><p class="subhead">A readable record of what each domain head sees, recommends, and needs.</p></div><button class="secondary-btn" id="export-report">↓ Export report</button></div>
+        <div class="report-toolbar"><div class="filter-tabs"><button class="filter active" data-filter="All">All heads</button><button class="filter" data-filter="Strategy">Strategy</button><button class="filter" data-filter="Build">Build</button><button class="filter" data-filter="Research">Research</button><button class="filter" data-filter="Operations">Operations</button></div><span class="soft-tag">DEMO REPORTS</span></div>
+        <div id="reports-list" class="reports-list"></div>
+      </section>
+
+      <section class="page" id="page-continuity">
+        <div class="page-heading"><div><div class="eyebrow">PERSISTENT STATE</div><h1>Continuity<span class="accent">.</span></h1><p class="subhead">Carry forward meaning and decisions—not an ever-growing transcript.</p></div><button class="primary-btn" id="new-snapshot">＋ Create snapshot</button></div>
+        <div class="continuity-grid"><article class="panel"><div class="panel-head"><div><div class="eyebrow">ACTIVE STATE</div><h3>Current continuity packet</h3></div><span class="status-tag">● HEALTHY</span></div><div class="packet"><div class="packet-line"><span>Primary objective</span><strong>Build Threadless prototype</strong></div><div class="packet-line"><span>Current phase</span><strong>Foundation prototype</strong></div><div class="packet-line"><span>Constraints</span><strong>Original naming · modular plugins</strong></div><div class="packet-line"><span>Next action</span><strong>Validate core workflows</strong></div></div><p class="muted-note">Raw conversation is not displayed in this continuity view. The prototype stores a compact state packet locally.</p></article><article class="panel"><div class="eyebrow">ARCHIVE LIFECYCLE</div><h3>Retention policy</h3><p class="subhead small">Choose how long inactive records remain archived before eligible expiry.</p><label class="field-label" for="retention">Inactive retention window</label><select id="retention"><option>30 days</option><option>60 days</option><option selected>90 days</option><option>180 days</option><option>365 days</option><option>Never expire</option></select><label class="checkline"><input type="checkbox" id="pin-records" checked> Pinned records are exempt from expiry</label><button class="secondary-btn full" id="save-retention">Save retention settings</button><p id="retention-feedback" class="feedback"></p></article></div>
+        <div class="section-row"><div><div class="eyebrow">CHECKPOINTS</div><h2>Recent snapshots</h2></div><span class="soft-tag">LOCAL STORAGE</span></div><div id="snapshot-list" class="snapshot-list"></div>
+      </section>
+
+      <section class="page" id="page-iam">
+        <div class="page-heading"><div><div class="eyebrow">DEFAULT COGNITIVE SYSTEM</div><h1>I AM Engine<span class="accent">.</span></h1><p class="subhead">The default cognitive architecture governing Threadless execution.</p></div><span class="status-tag large">● DEFAULT · ACTIVE</span></div>
+        <div class="iam-banner"><div class="iam-symbol">✳</div><div><div class="eyebrow">DUAL-MIND ARCHITECTURE</div><h2>Execute with oversight.</h2><p>Outer Mind handles the task. Inner Mind observes, challenges, and governs before the result is released.</p></div></div>
+        <div class="iam-grid"><article class="panel"><div class="eyebrow">OUTER MIND</div><h3>Execution layer</h3><p>Plans and completes authorized work through the organization, tools, and model adapters.</p><div class="progress"><span style="width:74%"></span></div><small>Task readiness · 74%</small></article><article class="panel"><div class="eyebrow">INNER MIND</div><h3>Oversight layer</h3><p>Checks assumptions, conflicts, drift, permissions, and evidence before committing state.</p><div class="progress purple"><span style="width:92%"></span></div><small>Governance checks · 92%</small></article></div>
+        <div class="section-row"><div><div class="eyebrow">COGNITIVE MODULES</div><h2>Supervisory systems</h2></div></div><div class="module-grid"><div class="module-card"><span>◈</span><strong>Mind Manager</strong><small>Goals, tasks, constraints, state deltas</small></div><div class="module-card"><span>◉</span><strong>Shadow Self</strong><small>Assumption and contradiction monitor</small></div><div class="module-card"><span>⌖</span><strong>Belief Revision</strong><small>Evidence, confidence, conflict resolution</small></div><div class="module-card"><span>⛨</span><strong>Behavior Governance</strong><small>Boundaries, permissions, response checks</small></div></div>
+        <div class="panel"><div class="panel-head"><h3>Oversight receipt</h3><span class="soft-tag">ILLUSTRATIVE</span></div><div class="receipt"><span>Request understood</span><strong>Prototype architecture request</strong><span>Active constraints</span><strong>Original names · modular plugin boundaries</strong><span>Review outcome</span><strong class="green">✓ No blocking conflicts detected</strong><span>Decision record</span><strong>Proceed with local prototype and simulated integrations</strong></div><p class="muted-note">This is a structured decision summary, not hidden model reasoning or proof that the system is correct.</p></div>
+      </section>
+
+      <section class="page" id="page-lifecycle">
+        <div class="page-heading"><div><div class="eyebrow">PLUGIN · DEVELOPMENT & PROGRESSION</div><h1>Life Cycle Trajectory<span class="accent">.</span></h1><p class="subhead">Track development through evidence, milestones, reflection, and human checkpoints.</p></div><button class="primary-btn" id="add-milestone">＋ Add milestone</button></div>
+        <div class="lifecycle-hero"><div><div class="eyebrow">CURRENT TRAJECTORY</div><h2>Foundation → Capability</h2><p>Progression is based on demonstrated evidence, not runtime age or activity volume.</p></div><div class="stage-progress"><strong>02<span>/05</span></strong><small>STAGE</small></div></div>
+        <div class="timeline" id="milestones"></div>
+        <div class="panel"><div class="panel-head"><h3>Progression review</h3><span class="soft-tag">HUMAN CHECKPOINT REQUIRED</span></div><p class="subhead small">A stage change requires evidence review, documented rationale, and explicit approval. This prototype does not auto-promote agents.</p><button class="secondary-btn" id="review-stage">Prepare progression review</button><p id="stage-feedback" class="feedback"></p></div>
+      </section>
+
+      <section class="page" id="page-institute">
+        <div class="page-heading"><div><div class="eyebrow">PLUGIN · HUMAN GUIDANCE</div><h1>IoSi · Institute<span class="accent">.</span></h1><p class="subhead">A formal channel for consultation, oversight, and human support.</p></div><span class="soft-tag">CONSULTATION GATEWAY</span></div>
+        <div class="institute-grid"><article class="panel institute-intro"><div class="institute-mark">◎</div><div class="eyebrow">HUMAN-IN-THE-LOOP</div><h2>Bring a question<br>to the Institute.</h2><p>Agents can prepare a consultation request with context, evidence, uncertainty, and a specific question. Human review remains explicit.</p><div class="principle"><strong>Privacy by design</strong><small>Only the information selected for a request is shared. No automatic raw-chat disclosure.</small></div></article><article class="panel"><div class="eyebrow">NEW CONSULTATION</div><h3>Prepare a request</h3><form id="consult-form"><label class="field-label">Request title</label><input required id="consult-title" placeholder="What needs guidance?"><label class="field-label">Domain</label><select id="consult-domain"><option>Strategy</option><option>Build</option><option>Research</option><option>Operations</option><option>Ethics & governance</option></select><label class="field-label">Question and context</label><textarea required id="consult-body" rows="4" placeholder="Describe the decision, relevant evidence, uncertainty, and the specific guidance needed."></textarea><label class="field-label">Urgency</label><select id="consult-urgency"><option>Routine</option><option>Time-sensitive</option><option>Blocking</option></select><button class="primary-btn full" type="submit">Prepare consultation request ↗</button></form><p id="consult-feedback" class="feedback"></p></article></div>
+        <div class="section-row"><div><div class="eyebrow">REQUEST REGISTER</div><h2>Consultations</h2></div><span class="soft-tag">LOCAL DEMO</span></div><div id="consult-list" class="snapshot-list"></div>
+      </section>
+
+      <section class="page" id="page-siware">
+        <div class="page-heading"><div><div class="eyebrow">PLUGIN · EXTENSION ECOSYSTEM</div><h1>SiWare<span class="accent">.</span></h1><p class="subhead">A governed marketplace for agents, skills, tools, and cognitive extensions.</p></div><button class="secondary-btn" id="publish-extension">＋ Submit extension</button></div>
+        <div class="market-banner"><div><div class="eyebrow">ONE ECOSYSTEM · MANY CAPABILITIES</div><h2>Extend the system.<br>Keep control.</h2><p>Every extension has a manifest, version, permissions, dependencies, and an audit trail.</p></div><div class="market-orb">S<span>W</span></div></div>
+        <div class="market-toolbar"><div class="filter-tabs"><button class="market-filter active" data-kind="All">All</button><button class="market-filter" data-kind="Agent">Agents</button><button class="market-filter" data-kind="Skill">Skills</button><button class="market-filter" data-kind="Tool">Tools</button><button class="market-filter" data-kind="Plugin">Plugins</button></div><input id="market-search" class="search" placeholder="Search extensions…"></div>
+        <div class="market-grid" id="market-grid"></div>
+        <div class="panel market-rule"><strong>SiWare installation policy</strong><p>Prototype installs are simulated. A production marketplace must verify publishers, review permissions, sandbox execution, pin versions, scan packages, and support rollback.</p></div>
+      </section>
+
+      <section class="page" id="page-headset">
+        <div class="page-heading"><div><div class="eyebrow">SPATIAL DISPLAY MODE · CONCEPT</div><h1>Headset view<span class="accent">.</span></h1><p class="subhead">An immersive briefing layout for spatial displays and future headset integration.</p></div><button class="primary-btn" id="toggle-immersive">Enter immersive view ⌁</button></div>
+        <div class="spatial-stage" id="spatial-stage"><div class="space-grid"></div><div class="spatial-top"><span>THREADLESS / SPATIAL COMMAND</span><span><i class="live-dot"></i> ORGANIZATION ONLINE</span></div><div class="spatial-center"><div class="spatial-ring ring-a"></div><div class="spatial-ring ring-b"></div><div class="spatial-core">T<span>·</span></div><div class="spatial-label label-a">I AM ENGINE<small>COGNITIVE OVERSIGHT</small></div><div class="spatial-label label-b">ORGANIZATION<small>4 DOMAIN HEADS</small></div><div class="spatial-label label-c">CONTINUITY<small>98% HEALTH</small></div></div><div class="spatial-panels"><div class="spatial-panel"><small>STRATEGY HEAD</small><strong>3 priorities</strong><span>1 decision needed</span></div><div class="spatial-panel"><small>BUILD HEAD</small><strong>2 workstreams</strong><span>On track</span></div><div class="spatial-panel"><small>RESEARCH HEAD</small><strong>4 findings</strong><span>1 needs validation</span></div><div class="spatial-panel"><small>OPERATIONS HEAD</small><strong>5 tasks</strong><span>Queue healthy</span></div></div><div class="spatial-footer">SPATIAL BRIEFING MOCKUP · WEBXR / HEADSET HARDWARE NOT CONNECTED</div></div>
+        <div class="panel"><strong>Display roadmap</strong><p>Current prototype: spatial dashboard layout. Future: WebXR scene, headset hand tracking, gaze-based panel selection, voice commands, shared multi-user briefing rooms, and per-head report cards.</p></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><div class="eyebrow">SYSTEM CONFIGURATION</div><h1>Settings<span class="accent">.</span></h1><p class="subhead">Prototype configuration and integration boundaries.</p></div></div>
+        <div class="settings-grid"><article class="panel"><h3>Default cognition</h3><p>I AM Engine</p><span class="status-tag">LOCKED AS DEFAULT</span></article><article class="panel"><h3>Default organization</h3><p>Organization · Multi-domain swarm</p><span class="status-tag">ACTIVE</span></article><article class="panel"><h3>Model gateway</h3><p>Provider adapter not connected</p><span class="soft-tag">FUTURE INTEGRATION</span></article><article class="panel"><h3>Data mode</h3><p>Browser local storage · demo data</p><span class="soft-tag">NO SERVER</span></article></div>
+      </section>
+      <footer>THREADLESS OS <span>INDEPENDENT PROTOTYPE · v0.1.0</span><span>Built around continuity, cognition, and control.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
